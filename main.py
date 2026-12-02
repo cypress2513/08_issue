@@ -35,10 +35,26 @@ def janken_play():
     # じゃんけん処理
     is_settai = request.form.get("is_settai")
 
+    if is_settai == "on":
+        if hand == None:
+            hand = "rock"
+            cpu = "scissor"
+        else:
+            if hand == "rock":
+                cpu = "scissor"
 
-    if hand == cpu:
-            result_message = "あいこ"
+            elif hand == "scissor":
+                cpu = "paper"
+
+            elif hand == "paper":
+                cpu = "rock"
+
+        result_message = "{}の勝ち".format(name)
+
     else:
+        if hand == cpu:
+            result_message = "あいこ"
+        else:
             if hand == "rock":
                 if cpu == "scissor":
                     result_message = "{}の勝ち".format(name)
