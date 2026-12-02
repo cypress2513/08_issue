@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>占い結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>占い結果</h1>
+
+        <p>{{ name }} さんの今日の運勢は...</p>
+
+        <div class="result">
+            <p>運勢ランク</p>
+            <h2>{{ uranai_rank }} 位</h2>
+            <h3>{{ result_message }}</h3>
+        </div>
+
+        <a href="/uranai">もう一度占う</a>
+        <br>
+        <a href="/">トップページに戻る</a>
+    </main>
+</body>
+</html>
