@@ -88,7 +88,54 @@ def uranai():
 
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    pass
+
+    birthday_str = request.form.get("birthday", "")
+    name = request.form.get("name", "").strip()
+
+    results_table = [5, 1, 3, 2, 4]
+
+    messages = {
+        1: "今日は少し慎重に行動するとよいでしょう。",
+        2: "小さな努力が実を結ぶ一日になりそうです。",
+        3: "新しいことに挑戦するチャンスです！",
+        4: "周囲の人との交流を大切にしましょう。",
+        5: "最高の運勢です！自信を持って行動しましょう！"
+    }
+
+    try:
+        # 生年月日を日付型に変換
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+
+        # 現在日付を整数に変換
+        today_int = int(datetime.now().strftime("%Y%m%d"))
+
+        # 生年月日を整数に変換
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+
+        # 占い結果を計算
+        diff = abs(today_int - birth_int)
+
+        index = (diff * len(name)) % 5
+
+        uranai_rank = results_table[index]
+
+        result_message = messages[uranai_rank]
+
+        # 名前が未入力の場合
+        if not name:
+            uranai_rank = 1
+            result_message = "入力不備で占えませんでした"
+
+    except ValueError:
+        uranai_rank = 1
+        result_message = "入力不備で占えませんでした"
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        uranai_rank=uranai_rank,
+        result_message=result_message
+    )
 
     
 
